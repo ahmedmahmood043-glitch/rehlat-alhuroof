@@ -1,0 +1,39 @@
+name: rehlat_alhuroof
+description: "رحلة الحروف: تطبيق لتعليم الأطفال قراءة الحروف العربية وكتابتها."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  shared_preferences: ^2.3.2
+  audioplayers: ^6.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/audio/letters/
+    - assets/audio/words/
+    - assets/audio/voice/
+    - assets/images/words/
+
+  fonts:
+    - family: Baloo
+      fonts:
+        - asset: assets/fonts/BalooBhaijaan2-400.ttf
+          weight: 400
+        - asset: assets/fonts/BalooBhaijaan2-600.ttf
+          weight: 600
+        - asset: assets/fonts/BalooBhaijaan2-800.ttf
+          weight: 800
