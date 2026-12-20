@@ -28,6 +28,18 @@ jobs:
         run: |
           flutter create . --org com.rehlat --project-name rehlat_alhuroof --platforms=android
           rm -f test/widget_test.dart
+          python3 - <<'PY'
+          p = 'android/app/src/main/AndroidManifest.xml'
+          s = open(p, encoding='utf-8').read()
+          tts = '<intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>'
+          if 'TTS_SERVICE' not in s:
+              if '<queries>' in s:
+                  s = s.replace('<queries>', '<queries>\n        ' + tts, 1)
+              else:
+                  s = s.replace('</manifest>', '    <queries>' + tts + '</queries>\n</manifest>')
+          open(p, 'w', encoding='utf-8').write(s)
+          PY
+          grep -n TTS_SERVICE android/app/src/main/AndroidManifest.xml
           sed -i 's/android:label="[^"]*"/android:label="رحلة الحروف"/' android/app/src/main/AndroidManifest.xml
 
       - name: Get packages

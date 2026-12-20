@@ -1,7 +1,7 @@
 name: rehlat_alhuroof
 description: "رحلة الحروف: تطبيق لتعليم الأطفال قراءة الحروف العربية وكتابتها."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ">=3.4.0 <4.0.0"
@@ -13,6 +13,7 @@ dependencies:
     sdk: flutter
   shared_preferences: ^2.3.2
   audioplayers: ^6.1.0
+  flutter_tts: ^4.2.0
 
 dev_dependencies:
   flutter_test:

@@ -34,8 +34,8 @@ Future<void> playOrHint(BuildContext context, Future<bool> play) async {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(
-        duration: const Duration(seconds: 2),
-        content: Text('لم يُسجَّل هذا الصوت بعد', style: txt(15, color: Colors.white)),
+        duration: const Duration(seconds: 5),
+        content: Text('لا يوجد صوت عربي على هذا الجوال. ثبّت «خدمات التعرّف على الكلام من Google» وفعّل العربية فيها.', style: txt(15, color: Colors.white)),
       ));
   }
 }

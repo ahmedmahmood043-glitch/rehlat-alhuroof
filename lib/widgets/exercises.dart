@@ -715,11 +715,11 @@ class _PictureMatchExerciseState extends State<PictureMatchExercise> with Rounds
   Letter get target => widget.targets[round];
 
   @override
-  void onRoundStart() {
-    Audio.instance.voice(Voice.matchPicture);
-    Future.delayed(const Duration(milliseconds: 1200), () {
-      if (mounted) Audio.instance.word(target);
-    });
+  void onRoundStart() async {
+    final t = target;
+    await Audio.instance.voice(Voice.matchPicture);
+    await Future.delayed(const Duration(milliseconds: 400));
+    if (mounted && target == t) Audio.instance.word(t);
   }
 
   @override
@@ -798,7 +798,7 @@ class _CatchLetterExerciseState extends State<CatchLetterExercise> {
     ]..shuffle();
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await Audio.instance.voice(Voice.catchLetter);
-      await Future.delayed(const Duration(milliseconds: 1200));
+      await Future.delayed(const Duration(milliseconds: 400));
       if (mounted) Audio.instance.letterSound(widget.target);
     });
   }
